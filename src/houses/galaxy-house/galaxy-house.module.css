@@ -1,0 +1,108 @@
+.galaxy {
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+  border-radius: 16px;
+  isolation: isolate;
+  color: white;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      #54278b66,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 70%,
+      #174b8966,
+      transparent 50%
+    ),
+    #090b20;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(1px 1px at 80px 90px, #c4b5fd, transparent),
+    radial-gradient(2px 2px at 140px 150px, #fde68a, transparent),
+    radial-gradient(1px 1px at 190px 60px, #93c5fd, transparent);
+
+  background-size: 220px 200px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.shootingStar {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 100px;
+  height: 2px;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff
+  );
+
+  box-shadow: 0 0 12px #c4b5fd;
+  animation: shooting 7s linear infinite;
+}
+
+.content {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 32px;
+  gap: 16px;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shooting {
+  0% {
+    transform: translate(100px, -100px) rotate(-35deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  35% {
+    transform: translate(-500px, 320px) rotate(-35deg);
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars,
+  .shootingStar {
+    animation: none;
+  }
+
+  .shootingStar {
+    display: none;
+  }
+}

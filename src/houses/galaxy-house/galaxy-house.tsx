@@ -1,23 +1,29 @@
 import type { HouseProps } from "@/types/house";
+import styles from "./galaxy-house.module.css";
 
 export function GalaxyHouse({ house, plot }: HouseProps) {
   return (
-    <section className="min-h-[500px] rounded-2xl bg-[#090B20] p-8 text-center text-white">
-      <p className="text-sm tracking-widest text-purple-400">
-        YOUR JOURNEY BEGINS
-      </p>
+    <section className={styles.galaxy}>
+      <div className={styles.stars} aria-hidden="true" />
+      <div className={styles.shootingStar} aria-hidden="true" />
 
-      <h1 className="mt-8 text-4xl font-bold text-amber-300">
-        Welcome to my Galaxy
-      </h1>
+      <div className={styles.content}>
+        <p className="text-sm tracking-widest text-purple-300">
+          SUA JORNADA COMEÇA AQUI
+        </p>
 
-      <p className="mt-4 text-purple-200">
-        A universe built from everything I love.
-      </p>
+        <h1 className="text-5xl font-bold text-amber-300">
+          {house.name}
+        </h1>
 
-      <p className="mt-8 text-sm text-gray-400">
-        {house.owner} · {plot.street}, {plot.number}
-      </p>
+        <p className="max-w-lg text-purple-200">
+          {house.description}
+        </p>
+
+        <p className="text-sm text-gray-400">
+          {house.owner} · {plot.street}, {plot.number}
+        </p>
+      </div>
     </section>
   );
 }
