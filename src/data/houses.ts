@@ -25,4 +25,12 @@ export const houses: House[] = [
       "A porta está sempre aberta. Há sol na sala e espaço para mais um amigo.",
     color: "ochre",
   },
+  {
+  id: "galaxy-house",
+  name: "Starlight Replay",
+  owner: "Diego",
+  description: 
+   "Entre, escolha um jogo, coloque uma música e esqueça um pouquinho da gravidade. Este cantinho do universo também é seu!",
+  color: "ochre",
+},
 ];

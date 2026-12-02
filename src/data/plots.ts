@@ -38,6 +38,7 @@ export const plots: Plot[] = [
     id: "plot-06",
     number: "06",
     street: "Rua da Amizade",
-    status: "available",
+    status: "occupied",
+    houseId: "galaxy-house"
   },
 ];
